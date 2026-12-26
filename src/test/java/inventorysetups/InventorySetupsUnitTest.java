@@ -6,6 +6,7 @@ import com.google.inject.testing.fieldbinder.Bind;
 import com.google.inject.testing.fieldbinder.BoundFieldModule;
 
 import inventorysetups.serialization.InventorySetupSerializable;
+import inventorysetups.tags.InventorySetupTag;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -176,5 +177,37 @@ public class InventorySetupsUnitTest
 		assertTrue(roundtrip.getTagIds() != null);
 		assertNull(serial.getTg());
 		assertTrue(roundtrip.getTagIds().isEmpty());
+	}
+
+	@Test
+	public void testTagSearch()
+	{
+		assertEquals(
+			List.of(InventorySetupTag.SLAYER_ABYSSAL_DEMONS, InventorySetupTag.BOSS_ABYSSAL_SIRE),
+			InventorySetupTag.findMatchingTags("aby")
+		);
+		assertEquals(
+			List.of(InventorySetupTag.SLAYER_ABYSSAL_DEMONS, InventorySetupTag.BOSS_ABYSSAL_SIRE),
+			InventorySetupTag.findMatchingTags(" ABY ")
+		);
+		assertEquals(
+			List.of(
+				InventorySetupTag.RAID_CHAMBERS_OF_XERIC,
+				InventorySetupTag.RAID_THEATRE_OF_BLOOD,
+				InventorySetupTag.RAID_TOMBS_OF_AMASCUT,
+				InventorySetupTag.RAID_THE_FRACTURED_ARCHIVE),
+			InventorySetupTag.findMatchingTags("raid")
+		);
+		assertEquals(List.of(InventorySetupTag.BOSS_KRIL_TSUTSAROTH), InventorySetupTag.findMatchingTags("kril"));
+		assertEquals(List.of(InventorySetupTag.BOSS_TZTOK_JAD), InventorySetupTag.findMatchingTags("jad"));
+		assertEquals(List.of(InventorySetupTag.SLAYER_ABYSSAL_DEMONS), InventorySetupTag.findMatchingTags("slayer aby"));
+		assertEquals(
+			List.of(InventorySetupTag.SLAYER_LAVA_DRAGONS, InventorySetupTag.ACTIVITY_LAST_MAN_STANDING),
+			InventorySetupTag.findMatchingTags("la").subList(0, 2) // Sublist because there will be 100+ results...
+		);
+		assertEquals(List.of(), InventorySetupTag.findMatchingTags("a"));
+		assertEquals(List.of(), InventorySetupTag.findMatchingTags(""));
+		// Hide all tags that are provided as an exclude list
+		assertEquals(List.of(InventorySetupTag.BOSS_ABYSSAL_SIRE), InventorySetupTag.findMatchingTags("aby", List.of(InventorySetupTag.SLAYER_ABYSSAL_DEMONS)));
 	}
 }

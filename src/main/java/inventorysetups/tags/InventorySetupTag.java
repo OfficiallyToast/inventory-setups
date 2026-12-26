@@ -1,6 +1,8 @@
 package inventorysetups.tags;
 
 import com.google.common.collect.ImmutableMap;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import lombok.Getter;
 
@@ -259,7 +261,7 @@ public enum InventorySetupTag
 	@Getter
 	private final InventorySetupTagCategory category; // A broader classification of the tag
 
-	private static final Map<Integer, InventorySetupTag> tags; // Map of the int -> enum relationship
+	private static final Map<Integer, InventorySetupTag> TAGS_BY_ID; // Map of the int -> enum relationship
 
 	static
 	{
@@ -268,7 +270,7 @@ public enum InventorySetupTag
 		{
 			builder.put(tag.getId(), tag);
 		}
-		tags = builder.build();
+		TAGS_BY_ID = builder.build();
 	}
 
 	InventorySetupTag(int id, String name, InventorySetupTagCategory category)
@@ -278,13 +280,74 @@ public enum InventorySetupTag
 		this.category = category;
 	}
 
+	// Prepends the category to the name i.e. "Slayer: Abyssal Demons"
+	// Better for printing in most cases
 	public String getLabel()
-    {
+	{
 		return category.getName() + ": " + getName();
 	}
 
 	public static InventorySetupTag getTag(int tagId)
 	{
-		return tags.get(tagId);
+		return TAGS_BY_ID.get(tagId);
+	}
+
+	// Clean both tag names and search text to a uniform state for comparison
+	private static String clean(String text)
+	{
+		return text.trim().toLowerCase()
+			.replace("'", "")   // Ignore apostrophes as if they didn't exist
+			.replace(":", "")   // Ignore colons as if they didn't exist
+			.replace("-", " "); // Treat hyphens as spaces
+	}
+
+	public static ArrayList<InventorySetupTag> findMatchingTags(String text)
+	{
+		String cleaned = clean(text);
+		if (cleaned.length() < 2)
+		{
+			return new ArrayList<>(); // Too short to be a real search
+		}
+		ArrayList<ArrayList<InventorySetupTag>> matches = new ArrayList<>(List.of(
+			new ArrayList<InventorySetupTag>(), // [0] - A match at the start of the name                  Slayer: *Aby*ssal Demons
+			new ArrayList<InventorySetupTag>(), // [1] - A match at the start of a later word in the name  Slayer: Abyssal *Dem*ons
+			new ArrayList<InventorySetupTag>(), // [2] - A match anywhere in the name                      Slayer: Aby*ssal* Demons
+			new ArrayList<InventorySetupTag>(), // [3] - A match at the start of the label                 *Slay*er: Abyssal Demons
+			new ArrayList<InventorySetupTag>()  // [4] - A match anywhere in the label                     Sl*ayer*: Abyssal Demons
+		));
+		for (InventorySetupTag tag : values())
+			{
+			String tagName = clean(tag.getName());
+			String tagLabel = clean(tag.getLabel());
+			if (tagName.startsWith(cleaned))
+			{
+				matches.get(0).add(tag);
+			} else if (tagName.contains(" " + cleaned))
+			{
+				matches.get(1).add(tag);
+			} else if (tagName.contains(cleaned))
+			{
+				matches.get(2).add(tag);
+			} else if (tagLabel.startsWith(cleaned))
+			{
+				matches.get(3).add(tag);
+			} else if (tagLabel.contains(cleaned))
+			{
+				matches.get(4).add(tag);
+			}
+		}
+		ArrayList<InventorySetupTag> result = new ArrayList<>();
+		for (ArrayList<InventorySetupTag> tags : matches)
+		{
+			result.addAll(tags);
+		}
+		return result;
+	}
+
+	public static ArrayList<InventorySetupTag> findMatchingTags(String text, List<InventorySetupTag> exclude)
+	{
+		ArrayList<InventorySetupTag> tags = findMatchingTags(text);
+		tags.removeAll(exclude);
+		return tags;
 	}
 }
