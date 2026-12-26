@@ -106,6 +106,10 @@ public class InventorySetup implements InventorySetupsDisplayAttributes
 	@Setter
 	private String attackOption;
 
+	@Getter
+	@Setter
+	private List<Integer> tagIds;
+
 	public void updateInventory(final List<InventorySetupsItem> inv)
 	{
 		inventory = inv;

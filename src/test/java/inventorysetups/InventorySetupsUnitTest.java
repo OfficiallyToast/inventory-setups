@@ -5,6 +5,8 @@ import com.google.inject.name.Named;
 import com.google.inject.testing.fieldbinder.Bind;
 import com.google.inject.testing.fieldbinder.BoundFieldModule;
 
+import inventorysetups.serialization.InventorySetupSerializable;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -19,6 +21,8 @@ import net.runelite.client.config.RuneLiteConfig;
 import net.runelite.client.game.ItemManager;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import net.runelite.client.plugins.PluginManager;
 import net.runelite.client.plugins.banktags.BankTagsService;
@@ -111,8 +115,7 @@ public class InventorySetupsUnitTest
 		assertEquals(InventorySetupUtilities.parseTextInputAmount("102391273213291"), 2147483647);
 	}
 
-	@Test
-	public void testSetupContainsItem()
+	private InventorySetup createEmptySetup()
 	{
 		List<InventorySetupsItem> inventory = new ArrayList<>(Collections.nCopies(28, InventorySetupsItem.getDummyItem()));
 		List<InventorySetupsItem> equipment = new ArrayList<>(Collections.nCopies(13, InventorySetupsItem.getDummyItem()));
@@ -120,10 +123,58 @@ public class InventorySetupsUnitTest
 		List<InventorySetupsItem> boltPouch = null;
 		List<InventorySetupsItem> quiver = null;
 		Map<Integer, InventorySetupsItem> addItems = new HashMap<>();
-		InventorySetup setup = new InventorySetup(inventory, equipment, runePouch, boltPouch, quiver, addItems, "Test",
+		return new InventorySetup(inventory, equipment, runePouch, boltPouch, quiver, addItems, "Test",
 												"", inventorySetupsConfig.highlightColor(), false,
-												inventorySetupsConfig.displayColor(), false,false, 0, false, -1, "");
+												inventorySetupsConfig.displayColor(), false,false, 0, false, -1, "", new ArrayList<>());
+	}
+
+	@Test
+	public void testSetupContainsItem()
+	{
+		InventorySetup setup = createEmptySetup();
 		inventorySetupsPlugin.startUp();
 		assertFalse(inventorySetupsPlugin.setupContainsItem(setup, ItemID.COAL, true, true));
+	}
+
+	@Test
+	public void testSetupLoadsTags()
+	{
+		InventorySetup setup = createEmptySetup();
+		setup.setTagIds(new ArrayList<>(List.of(1049, 4008, 9999))); // Duke Sucellus, Cooking, unknown (important to preserve unknown tags through serialization)
+		InventorySetupSerializable serial = InventorySetupSerializable.convertFromInventorySetup(setup);
+		InventorySetup roundtrip = InventorySetupSerializable.convertToInventorySetup(serial);
+		// Test the tags made it through the roundtrip serialization
+		assertEquals(List.of(1049, 4008, 9999), roundtrip.getTagIds());
+		// Test adding new ids to make sure the three objects don't share lists
+		setup.getTagIds().add(10001);
+		serial.getTg().add(10002);
+		roundtrip.getTagIds().add(10003);
+		assertEquals(List.of(1049, 4008, 9999, 10001), setup.getTagIds());
+		assertEquals(List.of(1049, 4008, 9999, 10002), serial.getTg());
+		assertEquals(List.of(1049, 4008, 9999, 10003), roundtrip.getTagIds());
+	}
+
+	@Test
+	public void testSetupEmptyTags()
+	{
+		InventorySetup setup = createEmptySetup();
+		setup.setTagIds(new ArrayList<>(List.of()));
+		InventorySetupSerializable serial = InventorySetupSerializable.convertFromInventorySetup(setup);
+		InventorySetup roundtrip = InventorySetupSerializable.convertToInventorySetup(serial);
+		assertTrue(roundtrip.getTagIds() != null);
+		assertNull(serial.getTg());
+		assertTrue(roundtrip.getTagIds().isEmpty());
+	}
+
+	@Test
+	public void testSetupNullTags()
+	{
+		InventorySetup setup = createEmptySetup();
+		setup.setTagIds(null);
+		InventorySetupSerializable serial = InventorySetupSerializable.convertFromInventorySetup(setup);
+		InventorySetup roundtrip = InventorySetupSerializable.convertToInventorySetup(serial);
+		assertTrue(roundtrip.getTagIds() != null);
+		assertNull(serial.getTg());
+		assertTrue(roundtrip.getTagIds().isEmpty());
 	}
 }

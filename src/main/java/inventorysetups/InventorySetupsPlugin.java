@@ -1094,7 +1094,9 @@ public class InventorySetupsPlugin extends Plugin
 				config.enableDisplayColor() ? config.displayColor() : null,
 				config.bankFilter(),
 				config.highlightUnorderedDifference(),
-				spellbook, false, -1, attackOption);
+				spellbook, false, -1, attackOption,
+				new ArrayList<>()
+			);
 
 			cache.addSetup(invSetup);
 			inventorySetups.add(invSetup);

@@ -280,6 +280,10 @@ public class InventorySetupsPersistentDataManager
 			{
 				setup.updateNotes("");
 			}
+			if (setup.getTagIds() == null)
+			{
+				setup.setTagIds(new ArrayList<>());
+			}
 			if (setup.getAdditionalFilteredItems() == null)
 			{
 				setup.updateAdditionalItems(new HashMap<>());

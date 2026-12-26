@@ -46,6 +46,8 @@ public class InventorySetupSerializable
 	Integer iId;	// iconID (null = default item ID for icon view)
 	@Nullable
 	String ao;		// Attack option e.g., "Chop", "Pound", "Block". (null = No saved option)
+	@Nullable
+	List<Integer> tg; // List of tags this setup is associated with (null = No tags)
 
 	static public InventorySetupSerializable convertFromInventorySetup(final InventorySetup inventorySetup)
 	{
@@ -77,8 +79,9 @@ public class InventorySetupSerializable
 		Boolean fv = inventorySetup.isFavorite() ? Boolean.TRUE : null;
 		Integer iId = inventorySetup.getIconID() > 0 ? inventorySetup.getIconID() : null;
 		String ao = !Strings.isNullOrEmpty(inventorySetup.getAttackOption()) ? inventorySetup.getAttackOption() : null;
+		List<Integer> tg = inventorySetup.getTagIds() == null || inventorySetup.getTagIds().isEmpty() ? null : new ArrayList<>(inventorySetup.getTagIds());
 
-		return new InventorySetupSerializable(inv, eq, rp, bp, qv, afi, name, notes, hc, hd, dc, fb, uh, sb, fv, iId, ao);
+		return new InventorySetupSerializable(inv, eq, rp, bp, qv, afi, name, notes, hc, hd, dc, fb, uh, sb, fv, iId, ao, tg);
 	}
 
 	static private List<InventorySetupItemSerializable> convertListFromInventorySetup(final List<InventorySetupsItem> items)
@@ -138,8 +141,9 @@ public class InventorySetupSerializable
 		boolean fv = iss.getFv() != null ? iss.getFv() : Boolean.FALSE;
 		int iId = iss.getIId() != null ? iss.getIId() : -1;
 		String ao = iss.getAo() != null ? iss.getAo() : "";
+		List<Integer> tg = iss.getTg() == null ? new ArrayList<>() : new ArrayList<>(iss.getTg());
 
-		return new InventorySetup(inv, eq, rp, bp, qv, afi, name, notes, hc, hd, dc, fb, uh, sb, fv, iId, ao);
+		return new InventorySetup(inv, eq, rp, bp, qv, afi, name, notes, hc, hd, dc, fb, uh, sb, fv, iId, ao, tg);
 	}
 
 
