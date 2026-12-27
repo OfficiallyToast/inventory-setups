@@ -142,6 +142,7 @@ public class InventorySetupsPluginPanel extends PluginPanel
 	private final InventorySetupsSpellbookPanel spellbookPanel;
 
 	private final InventorySetupsAdditionalItemsPanel additionalFilteredItemsPanel;
+	private final InventorySetupsTagsPanel tagsPanel;
 	private final InventorySetupsNotesPanel notesPanel;
 
 	private final JPanel updateNewsPanelWrapper;
@@ -227,6 +228,7 @@ public class InventorySetupsPluginPanel extends PluginPanel
 		this.spellbookPanel = new InventorySetupsSpellbookPanel(itemManager, plugin);
 		this.additionalFilteredItemsPanel = new InventorySetupsAdditionalItemsPanel(itemManager, plugin);
 		this.notesPanel = new InventorySetupsNotesPanel(itemManager, plugin);
+		this.tagsPanel = new InventorySetupsTagsPanel(itemManager, plugin);
 		this.noSetupsPanel = new JPanel();
 		this.updateNewsPanel = new InventorySetupsUpdateNewsPanel(plugin, this);
 		this.layoutWarningPanel = new InventorySetupsLayoutWarningPanel(plugin, this);
@@ -593,6 +595,8 @@ public class InventorySetupsPluginPanel extends PluginPanel
 		setupDisplayPanel.add(Box.createRigidArea(new Dimension(0, 10)));
 		setupDisplayPanel.add(additionalFilteredItemsPanel);
 		setupDisplayPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+		setupDisplayPanel.add(tagsPanel);
+		setupDisplayPanel.add(Box.createRigidArea(new Dimension(0, 10)));
 		setupDisplayPanel.add(notesPanel);
 
 		// setup the error panel. It's wrapped around a normal panel
@@ -761,6 +765,7 @@ public class InventorySetupsPluginPanel extends PluginPanel
 		spellbookPanel.updatePanelWithSetupInformation(inventorySetup);
 		additionalFilteredItemsPanel.updatePanelWithSetupInformation(inventorySetup);
 		notesPanel.updatePanelWithSetupInformation(inventorySetup);
+		tagsPanel.updatePanelWithSetupInformation(inventorySetup);
 
 		overviewTopPanel.setVisible(false);
 		setupTopPanel.setVisible(true);
