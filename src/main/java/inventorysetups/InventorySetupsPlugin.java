@@ -2007,7 +2007,6 @@ public class InventorySetupsPlugin extends Plugin
 			dataManager.updateConfig(true, false);
 			panel.refreshCurrentSetup();
 		});
-
 	}
 
 	public void removeTagFromSetup(int removeTag)
@@ -2021,7 +2020,24 @@ public class InventorySetupsPlugin extends Plugin
 			dataManager.updateConfig(true, false);
 			panel.refreshCurrentSetup();
 		});
+	}
 
+	public void moveTagToTopInSetup(int moveTag)
+	{
+		assert panel.getCurrentSelectedSetup() != null : "Setup is null";
+		assert InventorySetupTag.getTag(moveTag) != null : "Unrecognised tag id " + moveTag;
+
+		clientThread.invokeLater(() ->
+		{
+			// Protect in case we somehow end up without the tag in the list
+			if (panel.getCurrentSelectedSetup().getTagIds().contains(moveTag))
+			{
+				panel.getCurrentSelectedSetup().getTagIds().remove(Integer.valueOf(moveTag));
+				panel.getCurrentSelectedSetup().getTagIds().add(0, moveTag);
+			}
+			dataManager.updateConfig(true, false);
+			panel.refreshCurrentSetup();
+		});
 	}
 
 	public void updateSpellbookInSetup(int newSpellbook)

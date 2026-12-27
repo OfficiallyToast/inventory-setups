@@ -29,6 +29,8 @@ import inventorysetups.InventorySetupsPlugin;
 
 import inventorysetups.InventorySetupsSection;
 import inventorysetups.InventorySetupsValidName;
+import inventorysetups.tags.InventorySetupTag;
+
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import javax.swing.ImageIcon;
@@ -46,6 +48,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.image.BufferedImage;
+import java.util.List;
 import java.util.Objects;
 
 import static inventorysetups.InventorySetupsPlugin.MAX_SETUP_NAME_LENGTH;
@@ -180,7 +183,7 @@ public class InventorySetupsStandardPanel extends InventorySetupsPanel implement
 																ColorScheme.DARKER_GRAY_COLOR, true, null);
 
 		JPanel bottomContainer = new JPanel(new BorderLayout());
-		bottomContainer.setBorder(new EmptyBorder(8, 0, 8, 0));
+		bottomContainer.setBorder(new EmptyBorder(5, 0, 8, 0));
 		bottomContainer.setBackground(ColorScheme.DARKER_GRAY_COLOR);
 
 		bankFilterIndicator.setToolTipText("Enable bank filtering");
@@ -337,6 +340,27 @@ public class InventorySetupsStandardPanel extends InventorySetupsPanel implement
 			}
 		});
 
+		List<InventorySetupTag> tags = InventorySetupTag.getTags(invSetup.getTagIds());
+		JPanel badgePanel = new JPanel(new BorderLayout());
+		if (tags.size() > 0)
+		{
+			badgePanel.setBackground(ColorScheme.DARKER_GRAY_COLOR);
+			badgePanel.setBorder(new EmptyBorder(0, 4, 6, 4));
+			InventorySetupsTagBadge badge = new InventorySetupsTagBadge(tags.get(0));
+			if (tags.size() > 1)
+			{
+				badge.setText(badge.getText() + " + " + (tags.size() - 1));
+			}
+			StringBuilder b = new StringBuilder("<html>");
+			for (InventorySetupTag tag : tags)
+			{
+				b.append(tag.getLabel());
+				b.append("<br>");
+			}
+			badge.setToolTipText(b.toString());
+			badgePanel.add(badge);
+		}
+
 		JPanel leftActions = new JPanel(new FlowLayout(FlowLayout.LEFT, H_GAP_BTN, 0));
 		leftActions.setBackground(ColorScheme.DARKER_GRAY_COLOR);
 
@@ -436,6 +460,7 @@ public class InventorySetupsStandardPanel extends InventorySetupsPanel implement
 		rightActions.add(exportLabel);
 		rightActions.add(deleteLabel);
 
+		bottomContainer.add(badgePanel, BorderLayout.NORTH);
 		bottomContainer.add(leftActions, BorderLayout.WEST);
 		bottomContainer.add(rightActions, BorderLayout.EAST);
 

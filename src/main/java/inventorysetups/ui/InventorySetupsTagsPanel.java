@@ -153,8 +153,11 @@ class InventorySetupsTagsPanel extends InventorySetupsContainerPanel
 		{
 			InventorySetupsTagBadge badge = new InventorySetupsTagBadge(tag);
 			JPopupMenu badgeMenu = new JPopupMenu();
+			JMenuItem moveToTop = new JMenuItem("Move Tag to top");
 			JMenuItem removeTag = new JMenuItem("Remove Tag");
+			moveToTop.addActionListener(e->plugin.moveTagToTopInSetup(tag.getId()));
 			removeTag.addActionListener(e->plugin.removeTagFromSetup(tag.getId()));
+			badgeMenu.add(moveToTop);
 			badgeMenu.add(removeTag);
 			badge.setComponentPopupMenu(badgeMenu);
 			badgePanel.add(badge);
