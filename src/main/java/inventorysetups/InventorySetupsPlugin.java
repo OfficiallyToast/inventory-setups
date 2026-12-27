@@ -221,6 +221,7 @@ public class InventorySetupsPlugin extends Plugin
 	@Getter
 	private ColorPickerManager colorPickerManager;
 
+	@Getter
 	private InventorySetupsPluginPanel panel;
 
 	@Getter

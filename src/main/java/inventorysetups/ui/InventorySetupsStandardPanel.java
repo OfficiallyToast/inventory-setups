@@ -346,7 +346,7 @@ public class InventorySetupsStandardPanel extends InventorySetupsPanel implement
 		{
 			badgePanel.setBackground(ColorScheme.DARKER_GRAY_COLOR);
 			badgePanel.setBorder(new EmptyBorder(0, 4, 6, 4));
-			InventorySetupsTagBadge badge = new InventorySetupsTagBadge(tags.get(0));
+			InventorySetupsTagBadge badge = new InventorySetupsTagBadge(tags.get(0), plugin);
 			if (tags.size() > 1)
 			{
 				badge.setText(badge.getText() + " + " + (tags.size() - 1));

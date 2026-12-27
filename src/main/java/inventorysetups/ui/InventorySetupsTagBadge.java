@@ -6,14 +6,12 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 
-import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.border.EmptyBorder;
 
+import inventorysetups.InventorySetupsPlugin;
 import inventorysetups.tags.InventorySetupTag;
-import net.runelite.client.game.SkillIconManager;
 import net.runelite.client.ui.FontManager;
-import net.runelite.client.util.ImageUtil;
 
 public class InventorySetupsTagBadge extends JLabel
 {
@@ -27,13 +25,7 @@ public class InventorySetupsTagBadge extends JLabel
 	private static final Color COLOR_ACTIVITY = new Color(40, 85, 130);
 	private static final Color COLOR_SKILL = new Color(45, 105, 60);
 
-	private static final ImageIcon ICON_SLAYER = new ImageIcon(ImageUtil.loadImageResource(SkillIconManager.class, "/skill_icons_small/slayer.png"));
-	private static final ImageIcon ICON_BOSS = new ImageIcon(ImageUtil.loadImageResource(SkillIconManager.class, "/skill_icons_small/combat.png"));
-	private static final ImageIcon ICON_RAID = new ImageIcon(ImageUtil.loadImageResource(SkillIconManager.class, "/skill_icons_small/mining.png"));
-	private static final ImageIcon ICON_ACTIVITY = new ImageIcon(ImageUtil.loadImageResource(SkillIconManager.class, "/skill_icons_small/fishing.png"));
-	private static final ImageIcon ICON_SKILL = new ImageIcon(ImageUtil.loadImageResource(SkillIconManager.class, "/skill_icons_small/overall.png"));
-
-	InventorySetupsTagBadge(InventorySetupTag tag)
+	InventorySetupsTagBadge(InventorySetupTag tag, InventorySetupsPlugin plugin)
 	{
 		super();
 		setBorder(new EmptyBorder(4, 4, 4, 4));
@@ -42,7 +34,7 @@ public class InventorySetupsTagBadge extends JLabel
 		setText(tag.getName());
 		setToolTipText(tag.getLabel());
 		setBackground(getTagBackgroundColor(tag));
-		setIcon(getTagIcon(tag));
+		setIcon(InventorySetupsTagIcon.getIconForTag(tag, plugin));
 	}
 
 	@Override
@@ -71,24 +63,6 @@ public class InventorySetupsTagBadge extends JLabel
 			case SLAYER:
 			default:
 				return COLOR_SLAYER;
-		}
-	}
-
-	private static ImageIcon getTagIcon(InventorySetupTag tag)
-	{
-		switch (tag.getCategory())
-		{
-			case ACTIVITY:
-				return ICON_ACTIVITY;
-			case BOSS:
-				return ICON_BOSS;
-			case RAID:
-				return ICON_RAID;
-			case SKILL:
-				return ICON_SKILL;
-			case SLAYER:
-			default:
-				return ICON_SLAYER;
 		}
 	}
 }
