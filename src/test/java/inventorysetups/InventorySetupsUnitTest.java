@@ -180,6 +180,15 @@ public class InventorySetupsUnitTest
 	}
 
 	@Test
+	public void testTagConversion()
+	{
+		assertEquals(
+			List.of(InventorySetupTag.SLAYER_ABYSSAL_DEMONS, InventorySetupTag.SLAYER_ABYSSAL_SIRE),
+			InventorySetupTag.getTags(List.of(2, 99999, 601))
+		);
+	}
+
+	@Test
 	public void testTagSearch()
 	{
 		assertEquals(

@@ -31,6 +31,7 @@ import inventorysetups.attackstyle.AttackStyleCache;
 import inventorysetups.chatbox.InventorySetupsChatboxItemSearch;
 import inventorysetups.chatbox.InventorySetupsChatboxItemSearchFilter;
 import inventorysetups.serialization.InventorySetupPortable;
+import inventorysetups.tags.InventorySetupTag;
 import inventorysetups.ui.InventorySetupsPluginPanel;
 import inventorysetups.ui.InventorySetupsSlot;
 import java.awt.Color;
@@ -1991,6 +1992,38 @@ public class InventorySetupsPlugin extends Plugin
 
 	}
 
+	public void addTagToSetup(int addTag)
+	{
+		assert panel.getCurrentSelectedSetup() != null : "Setup is null";
+		assert InventorySetupTag.getTag(addTag) != null : "Unrecognised tag id " + addTag;
+
+		clientThread.invokeLater(() ->
+		{
+			// Protect in case we run through here twice and stack two invocations (for instance by double clicking)
+			if (!panel.getCurrentSelectedSetup().getTagIds().contains(addTag))
+			{
+				panel.getCurrentSelectedSetup().getTagIds().add(Integer.valueOf(addTag));
+			}
+			dataManager.updateConfig(true, false);
+			panel.refreshCurrentSetup();
+		});
+
+	}
+
+	public void removeTagFromSetup(int removeTag)
+	{
+		assert panel.getCurrentSelectedSetup() != null : "Setup is null";
+		assert InventorySetupTag.getTag(removeTag) != null : "Unrecognised tag id " + removeTag;
+
+		clientThread.invokeLater(() ->
+		{
+			panel.getCurrentSelectedSetup().getTagIds().remove(Integer.valueOf(removeTag));
+			dataManager.updateConfig(true, false);
+			panel.refreshCurrentSetup();
+		});
+
+	}
+
 	public void updateSpellbookInSetup(int newSpellbook)
 	{
 		assert panel.getCurrentSelectedSetup() != null : "Setup is null";
@@ -2173,6 +2206,11 @@ public class InventorySetupsPlugin extends Plugin
 		}
 
 		return newContainer;
+	}
+
+	public InventorySetup getCurrentSelectedSetup()
+	{
+		return panel.getCurrentSelectedSetup();
 	}
 
 	public void exportSetup(final InventorySetup setup)

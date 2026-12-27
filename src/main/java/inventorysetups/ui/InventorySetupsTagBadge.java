@@ -17,7 +17,7 @@ import net.runelite.client.util.ImageUtil;
 
 public class InventorySetupsTagBadge extends JLabel
 {
-	private static final int BADGE_WIDTH = 178;
+	static final int BADGE_WIDTH = 178;
 	private static final int BADGE_HEIGHT = 18;
 	private static final int BADGE_CORNER_ARC = 8;
 

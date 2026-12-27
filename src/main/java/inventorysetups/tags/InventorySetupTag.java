@@ -4,6 +4,8 @@ import com.google.common.collect.ImmutableMap;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
+
 import lombok.Getter;
 
 /**
@@ -327,6 +329,12 @@ public enum InventorySetupTag
 	public static InventorySetupTag getTag(int tagId)
 	{
 		return TAGS_BY_ID.get(tagId);
+	}
+
+	// Convert integers to tags, removing nulls in the process
+	public static List<InventorySetupTag> getTags(List<Integer> tagIds)
+	{
+		return tagIds.stream().map(InventorySetupTag::getTag).filter(t->t!=null).collect(Collectors.toList());
 	}
 
 	// Clean both tag names and search text to a uniform state for comparison
