@@ -1230,12 +1230,14 @@ public class InventorySetupsPlugin extends Plugin
 
 	public List<InventorySetup> filterSetups(String textToFilter)
 	{
+		// Figure out which tags the search might apply to and pass it into each setup as we check
+		ArrayList<InventorySetupTag> tags = InventorySetupTag.findMatchingTags(textToFilter);
 		return inventorySetups.stream()
-			.filter(inventorySetup -> shouldDisplaySetup(inventorySetup, textToFilter.trim().toLowerCase()))
+			.filter(inventorySetup -> shouldDisplaySetup(inventorySetup, textToFilter.trim().toLowerCase(), tags))
 			.collect(Collectors.toList());
 	}
 
-	private static boolean shouldDisplaySetup(InventorySetup inventorySetup, String trimmedTextToFilterLower)
+	private static boolean shouldDisplaySetup(InventorySetup inventorySetup, String trimmedTextToFilterLower, ArrayList<InventorySetupTag> tags)
 	{
 		if (trimmedTextToFilterLower.startsWith(ITEM_SEARCH_TAG) && trimmedTextToFilterLower.length() > ITEM_SEARCH_TAG.length())
 		{
@@ -1249,6 +1251,12 @@ public class InventorySetupsPlugin extends Plugin
 		{
 			String noteText = trimmedTextToFilterLower.substring(NOTES_SEARCH_TAG.length()).trim();
 			return inventorySetup.getNotes().toLowerCase().contains(noteText);
+		}
+		// If any tag that matches the search text is present in this setup, then show it also.
+		for (InventorySetupTag tag : tags) {
+			if (inventorySetup.getTagIds().contains(tag.getId())) {
+				return true;
+			}
 		}
 		// Find setups containing the given setup name (default behaviour)
 		return inventorySetup.getName().toLowerCase().contains(trimmedTextToFilterLower);
