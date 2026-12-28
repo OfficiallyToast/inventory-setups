@@ -343,7 +343,7 @@ public enum InventorySetupTag
 	// Convert integers to tags, removing nulls in the process
 	public static List<InventorySetupTag> getTags(List<Integer> tagIds)
 	{
-		return tagIds.stream().map(InventorySetupTag::getTag).filter(t -> t!=null).collect(Collectors.toList());
+		return tagIds.stream().map(InventorySetupTag::getTag).filter(t -> t != null).collect(Collectors.toList());
 	}
 
 	// Clean both tag names and search text to a uniform state for comparison

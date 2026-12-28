@@ -346,19 +346,9 @@ public class InventorySetupsStandardPanel extends InventorySetupsPanel implement
 		{
 			badgePanel.setBackground(ColorScheme.DARKER_GRAY_COLOR);
 			badgePanel.setBorder(new EmptyBorder(0, 4, 6, 4));
-			InventorySetupsTagBadge badge = new InventorySetupsTagBadge(tags.get(0), plugin);
-			if (tags.size() > 1)
-			{
-				badge.setText(badge.getText() + " + " + (tags.size() - 1));
-			}
-			StringBuilder b = new StringBuilder("<html>");
-			for (InventorySetupTag tag : tags)
-			{
-				b.append(tag.getLabel());
-				b.append("<br>");
-			}
-			badge.setToolTipText(b.toString());
+			InventorySetupsTagBadge badge = InventorySetupsTagBadge.createOverflowLabel(tags, plugin);
 			badgePanel.add(badge);
+			badge.setComponentPopupMenu(popupMenu);
 		}
 
 		JPanel leftActions = new JPanel(new FlowLayout(FlowLayout.LEFT, H_GAP_BTN, 0));

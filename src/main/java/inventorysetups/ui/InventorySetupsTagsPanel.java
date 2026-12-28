@@ -90,7 +90,7 @@ class InventorySetupsTagsPanel extends InventorySetupsContainerPanel
 			public Component getListCellRendererComponent(JList<? extends InventorySetupTag> list, InventorySetupTag value, int index,
 					boolean isSelected, boolean cellHasFocus)
 			{
-				return new InventorySetupsTagBadge(value, plugin);
+				return InventorySetupsTagBadge.createFullLabel(value, plugin);
 			}
 		});
 		addNewTagList.addMouseListener(new MouseAdapter()
@@ -153,7 +153,7 @@ class InventorySetupsTagsPanel extends InventorySetupsContainerPanel
 		badgePanel.removeAll();
 		for (InventorySetupTag tag : InventorySetupTag.getTags(setup.getTagIds()))
 		{
-			InventorySetupsTagBadge badge = new InventorySetupsTagBadge(tag, plugin);
+			InventorySetupsTagBadge badge = InventorySetupsTagBadge.createFullLabel(tag, plugin);
 			JPopupMenu badgeMenu = new JPopupMenu();
 			JMenuItem moveToTop = new JMenuItem("Move Tag to Top");
 			JMenuItem removeTag = new JMenuItem("Remove Tag");

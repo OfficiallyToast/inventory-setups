@@ -27,6 +27,7 @@ package inventorysetups.ui;
 import inventorysetups.InventorySetup;
 import inventorysetups.InventorySetupsPlugin;
 import inventorysetups.InventorySetupsSection;
+import inventorysetups.tags.InventorySetupTag;
 import net.runelite.client.ui.ColorScheme;
 import net.runelite.client.ui.components.FlatTextField;
 
@@ -34,16 +35,17 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.MatteBorder;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.List;
 
 // The compact setup panel that only contains the name of the setup
 public class InventorySetupsCompactPanel extends InventorySetupsPanel
 {
-
 	InventorySetupsCompactPanel(InventorySetupsPlugin plugin, InventorySetupsPluginPanel panel, InventorySetup invSetup, InventorySetupsSection section)
 	{
 		this(plugin, panel, invSetup, section, true);
@@ -75,8 +77,7 @@ public class InventorySetupsCompactPanel extends InventorySetupsPanel
 
 		add(nameWrapper, BorderLayout.NORTH);
 
-		nameInput.getTextField().setComponentPopupMenu(popupMenu);
-		nameInput.getTextField().addMouseListener(new MouseAdapter()
+		MouseAdapter mouseAdapter = new MouseAdapter()
 		{
 			@Override
 			public void mousePressed(MouseEvent e)
@@ -91,14 +92,33 @@ public class InventorySetupsCompactPanel extends InventorySetupsPanel
 			public void mouseEntered(MouseEvent e)
 			{
 				nameInput.setBackground(ColorScheme.DARKER_GRAY_HOVER_COLOR);
+				nameWrapper.setBackground(ColorScheme.DARKER_GRAY_HOVER_COLOR);
 			}
 
 			@Override
 			public void mouseExited(MouseEvent e)
 			{
 				nameInput.setBackground(ColorScheme.DARKER_GRAY_COLOR);
+				nameWrapper.setBackground(ColorScheme.DARKER_GRAY_COLOR);
 			}
-		});
+		};
 
+		nameInput.getTextField().addMouseListener(mouseAdapter);
+		nameInput.getTextField().setComponentPopupMenu(popupMenu);
+		nameWrapper.addMouseListener(mouseAdapter);
+		nameWrapper.setComponentPopupMenu(popupMenu);
+
+		List<InventorySetupTag> tags = InventorySetupTag.getTags(invSetup.getTagIds());
+		if (tags.size() > 0)
+		{
+			JPanel badgePanel = new JPanel(new BorderLayout());
+			badgePanel.setBorder(new EmptyBorder(3, 4, 3, 4));
+			badgePanel.setOpaque(false);
+			InventorySetupsTagBadge compactBadge = InventorySetupsTagBadge.createCompactLabel(tags, plugin);
+			badgePanel.add(compactBadge, BorderLayout.CENTER);
+			nameWrapper.add(badgePanel, BorderLayout.EAST);
+			compactBadge.addMouseListener(mouseAdapter);
+			compactBadge.setComponentPopupMenu(popupMenu);
+		}
 	}
 }

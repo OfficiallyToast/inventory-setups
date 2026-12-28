@@ -5,6 +5,7 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
+import java.util.List;
 
 import javax.swing.JLabel;
 import javax.swing.border.EmptyBorder;
@@ -25,10 +26,9 @@ public class InventorySetupsTagBadge extends JLabel
 	private static final Color COLOR_ACTIVITY = new Color(40, 85, 130);
 	private static final Color COLOR_SKILL = new Color(45, 105, 60);
 
-	InventorySetupsTagBadge(InventorySetupTag tag, InventorySetupsPlugin plugin)
+	private InventorySetupsTagBadge(InventorySetupTag tag, InventorySetupsPlugin plugin)
 	{
 		super();
-		setBorder(new EmptyBorder(4, 4, 4, 4));
 		setPreferredSize(new Dimension(BADGE_WIDTH, BADGE_HEIGHT));
 		setFont(FontManager.getRunescapeSmallFont());
 		setText(tag.getName());
@@ -37,6 +37,7 @@ public class InventorySetupsTagBadge extends JLabel
 		setIcon(InventorySetupsTagIcon.getIconForTag(tag, plugin));
 	}
 
+	// Override the paint to give rounded corners
 	@Override
 	protected void paintComponent(Graphics g)
 	{
@@ -64,5 +65,47 @@ public class InventorySetupsTagBadge extends JLabel
 			default:
 				return COLOR_SLAYER;
 		}
+	}
+
+	private static String buildTooltip(List<InventorySetupTag> tags)
+	{
+		StringBuilder b = new StringBuilder("<html>");
+		for (InventorySetupTag tag : tags)
+		{
+			b.append(tag.getLabel());
+			b.append("<br>");
+		}
+		return b.toString();
+	}
+
+	// Just an icon
+	public static InventorySetupsTagBadge createCompactLabel(List<InventorySetupTag> tags, InventorySetupsPlugin plugin)
+	{
+		InventorySetupsTagBadge badge = new InventorySetupsTagBadge(tags.get(0), plugin);
+		badge.setBorder(new EmptyBorder(1, 1, 1, 1));
+		badge.setPreferredSize(null);
+		badge.setText("");
+		badge.setToolTipText(buildTooltip(tags));
+		return badge;
+	}
+
+	// Icon and text
+	public static InventorySetupsTagBadge createFullLabel(InventorySetupTag tag, InventorySetupsPlugin plugin)
+	{
+		InventorySetupsTagBadge badge = new InventorySetupsTagBadge(tag, plugin);
+		badge.setBorder(new EmptyBorder(4, 4, 4, 4));
+		return badge;
+	}
+
+	// Icon and text with a '+ N' and a list of all tags in the tooltip text
+	public static InventorySetupsTagBadge createOverflowLabel(List<InventorySetupTag> tags, InventorySetupsPlugin plugin)
+	{
+		InventorySetupsTagBadge badge = createFullLabel(tags.get(0), plugin);
+		if (tags.size() > 1)
+		{
+			badge.setText(badge.getText() + " + " + (tags.size() - 1));
+		}
+		badge.setToolTipText(buildTooltip(tags));
+		return badge;
 	}
 }
