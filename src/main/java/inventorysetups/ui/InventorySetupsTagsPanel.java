@@ -72,7 +72,7 @@ class InventorySetupsTagsPanel extends InventorySetupsContainerPanel
 			int textboxHeight = addNewTagTextField.getHeight();
 			GraphicsConfiguration graphicsConfig = addNewTagTextField.getGraphicsConfiguration();
 			int bottomOfScreen = graphicsConfig.getBounds().y + graphicsConfig.getBounds().height;
-			int heightOfTaskbar = Toolkit.getDefaultToolkit().getScreenInsets(addNewTagTextField.getGraphicsConfiguration()).bottom;
+			int heightOfTaskbar = Toolkit.getDefaultToolkit().getScreenInsets(graphicsConfig).bottom;
 			int spaceBelowTextField = bottomOfScreen - heightOfTaskbar - textboxYPosition - textboxHeight;
 			boolean popupBelow = spaceBelowTextField >= preferredHeight;
 			// Show the popup menu either above touching the top, or below touching the bottom
