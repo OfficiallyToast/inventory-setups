@@ -1253,8 +1253,10 @@ public class InventorySetupsPlugin extends Plugin
 			return inventorySetup.getNotes().toLowerCase().contains(noteText);
 		}
 		// If any tag that matches the search text is present in this setup, then show it also.
-		for (InventorySetupTag tag : tags) {
-			if (inventorySetup.getTagIds().contains(tag.getId())) {
+		for (InventorySetupTag tag : tags)
+		{
+			if (inventorySetup.getTagIds().contains(tag.getId()))
+			{
 				return true;
 			}
 		}

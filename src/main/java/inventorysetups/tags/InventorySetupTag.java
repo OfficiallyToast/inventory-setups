@@ -343,7 +343,7 @@ public enum InventorySetupTag
 	// Convert integers to tags, removing nulls in the process
 	public static List<InventorySetupTag> getTags(List<Integer> tagIds)
 	{
-		return tagIds.stream().map(InventorySetupTag::getTag).filter(t->t!=null).collect(Collectors.toList());
+		return tagIds.stream().map(InventorySetupTag::getTag).filter(t -> t!=null).collect(Collectors.toList());
 	}
 
 	// Clean both tag names and search text to a uniform state for comparison
@@ -370,22 +370,26 @@ public enum InventorySetupTag
 			new ArrayList<InventorySetupTag>()  // [4] - A match anywhere in the label                     Sl*ayer*: Abyssal Demons
 		));
 		for (InventorySetupTag tag : values())
-			{
+		{
 			String tagName = clean(tag.getName());
 			String tagLabel = clean(tag.getLabel());
 			if (tagName.startsWith(cleaned))
 			{
 				matches.get(0).add(tag);
-			} else if (tagName.contains(" " + cleaned))
+			}
+			else if (tagName.contains(" " + cleaned))
 			{
 				matches.get(1).add(tag);
-			} else if (tagName.contains(cleaned))
+			}
+			else if (tagName.contains(cleaned))
 			{
 				matches.get(2).add(tag);
-			} else if (tagLabel.startsWith(cleaned))
+			}
+			else if (tagLabel.startsWith(cleaned))
 			{
 				matches.get(3).add(tag);
-			} else if (tagLabel.contains(cleaned))
+			}
+			else if (tagLabel.contains(cleaned))
 			{
 				matches.get(4).add(tag);
 			}

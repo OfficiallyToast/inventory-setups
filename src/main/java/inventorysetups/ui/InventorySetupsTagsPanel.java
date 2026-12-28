@@ -52,7 +52,8 @@ class InventorySetupsTagsPanel extends InventorySetupsContainerPanel
 		{
 			// Hides the popup because there are no elements
 			addNewTagPopup.setVisible(false);
-		} else
+		}
+		else
 		{
 			addNewTagListModel.removeAllElements();
 			addNewTagListModel.addAll(matches.subList(0, Math.min(matches.size(), 8)));
@@ -60,7 +61,8 @@ class InventorySetupsTagsPanel extends InventorySetupsContainerPanel
 			{
 				// Sets the popup to be visible
 				addNewTagPopup.show(addNewTagTextField, 0, addNewTagTextField.getHeight());
-			} else
+			}
+			else
 			{
 				// Redoes the layout of the popup
 				addNewTagPopup.pack();
@@ -153,10 +155,10 @@ class InventorySetupsTagsPanel extends InventorySetupsContainerPanel
 		{
 			InventorySetupsTagBadge badge = new InventorySetupsTagBadge(tag, plugin);
 			JPopupMenu badgeMenu = new JPopupMenu();
-			JMenuItem moveToTop = new JMenuItem("Move Tag to top");
+			JMenuItem moveToTop = new JMenuItem("Move Tag to Top");
 			JMenuItem removeTag = new JMenuItem("Remove Tag");
-			moveToTop.addActionListener(e->plugin.moveTagToTopInSetup(tag.getId()));
-			removeTag.addActionListener(e->plugin.removeTagFromSetup(tag.getId()));
+			moveToTop.addActionListener(e -> plugin.moveTagToTopInSetup(tag.getId()));
+			removeTag.addActionListener(e -> plugin.removeTagFromSetup(tag.getId()));
 			badgeMenu.add(moveToTop);
 			badgeMenu.add(removeTag);
 			badge.setComponentPopupMenu(badgeMenu);

@@ -126,7 +126,7 @@ public class InventorySetupsUnitTest
 		Map<Integer, InventorySetupsItem> addItems = new HashMap<>();
 		return new InventorySetup(inventory, equipment, runePouch, boltPouch, quiver, addItems, "Test",
 												"", inventorySetupsConfig.highlightColor(), false,
-												inventorySetupsConfig.displayColor(), false,false, 0, false, -1, "", new ArrayList<>());
+												inventorySetupsConfig.displayColor(), false, false, 0, false, -1, "", new ArrayList<>());
 	}
 
 	@Test

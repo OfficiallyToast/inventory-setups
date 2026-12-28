@@ -24,9 +24,9 @@ public class InventorySetupsTagIcon
 		if (SPRITE_ICONS.containsKey(spriteId)) return SPRITE_ICONS.get(spriteId);
 		ImageIcon icon = new ImageIcon(new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB));
 		SPRITE_ICONS.put(spriteId, icon);
-		plugin.getSpriteManager().getSpriteAsync(spriteId, 0, image->
+		plugin.getSpriteManager().getSpriteAsync(spriteId, 0, image ->
 		{
-			SwingUtilities.invokeLater(()->
+			SwingUtilities.invokeLater(() ->
 			{
 				BufferedImage resizedCanvas = ImageUtil.resizeCanvas(image, 25, 25);
 				BufferedImage resizedImage = ImageUtil.resizeImage(resizedCanvas, 16, 16);
@@ -42,7 +42,8 @@ public class InventorySetupsTagIcon
 		if (tag.getSpriteId() != -1)
 		{
 			return createSpriteIcon(tag.getSpriteId(), plugin);
-		} else
+		}
+		else
 		{
 			return createSpriteIcon(tag.getCategory().getSpriteId(), plugin);
 		}
