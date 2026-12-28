@@ -14,6 +14,7 @@ Contents
   - [Moving a Setup](#moving-a-setup)
   - [Favorites](#favorites)
 - [Editing a Setup](#editing-a-setup)
+  - [Tags](#tags)
 - [Bank Filtering and Layouts](#bank-filtering-and-layouts)
   - [Classic Filtering](#classic-filtering)
   - [Potion Storage](#potion-storage)
@@ -33,7 +34,7 @@ Contents
   - [PluginMessage API](#pluginmessage-api-for-plugin-developers)
 - [Configuration Settings](#configuration-settings)
 - [Data Storage](#data-storage)
-- [Support and Suggestions](#support-and-suggestions)
+- [Support, Suggestions, and Contributions](#support-suggestions-and-contributions)
   - [Donations](#donations)
 - [Changelog](#changelog)
 
@@ -57,7 +58,7 @@ The overview panel contains all the setups and options to manipulate them.
 
 ### Viewing a Setup
 
-You can view the setup by clicking on the view setups button (the eye icon). You can see that your inventory, equipment, spellbook, attack option, additional filtered items (explained later), and notes are saved in the setup. Additional ammunition containers like the rune pouch, bolt pouch, and quiver will also be displayed if present.
+You can view the setup by clicking on the view setups button (the eye icon). You can see that your inventory, equipment, spellbook, attack option, additional filtered items (explained later), tags, and notes are saved in the setup. Additional ammunition containers like the rune pouch, bolt pouch, and quiver will also be displayed if present.
 
 ![View Setup](readme_images_and_gifs/view_setup_button.png)
 
@@ -73,15 +74,17 @@ You can go back to the overview panel by clicking on the back arrow in the top r
 
 ![Return to Overview Panel](readme_images_and_gifs/return_to_setups_button.png)
 
-You can also search for setups using the search bar. When typing in the search bar, setups will be filtered if they contain the search text.
-By default, the search criteria will filter the setups by their names. If you want to search for setups containing specific items, prefix
-your search with `item:`, e.g. `item:brew`. Similarly, you can search for setups containing specific notes with `notes:<text>`.
+You can also search for setups using the search bar. When typing in the search bar, there are several ways to search:
+* **By Name** - Type in any text to find setups with that text in the name.
+* **By Tag** - Type in any text to find setups with at least one tag containing that text. This includes the category, so you can type "Raid" or "Boss" for instance.
+* **By Item** - If the search is prefixed with `item:<text>` it will instead match based on items in the setup. For instance `item:brew` will show any setups with saradomin brews.
+* **By Note** - If the search is prefixed with `notes:<note>` it will instead match based on the contents of the notes.
 
 ![Search Bar](readme_images_and_gifs/search_bar.gif)
 
 #### Compact Mode
 
-You can switch the overview panel to "compact" mode by clicking on the switch view button at the top. Compact mode will only show the names of the setups on a shorter panel with no options so more can be seen without needing to scroll.
+You can switch the overview panel to "compact" mode by clicking on the switch view button at the top. Compact mode will only show the names and a small icon representing the tag (if there is one), and hide the operation buttons. This means more setups can be seen without needing to scroll.
 
 ![Compact Mode](readme_images_and_gifs/compact_mode.gif)
 
@@ -160,6 +163,20 @@ The Attack Option can be similarly updated or removed by right-clicking the weap
 The attack option is specific to the weapon category and style selected. Instead of just "Aggressive" or "Accurate", the information saved is the option like "Chop", "Slash", or "Block". This encodes both the type of XP you wish to gain along with the combat style.
 
 ![Update Attack Option](readme_images_and_gifs/update_attack_option.gif)
+
+### Tags
+
+Inside a setup you are able to assign one or more built-in tags, covering slayer tasks, bosses, raids, minigames, other activities and skills.
+
+![Adding Tag to Setup](readme_images_and_gifs/adding_tag_to_setup.gif)
+
+The top-most tag will appear in the overview panel in the standard view. If more than one tag is present you can hover over the visible one to see the full list. You can then filter by these tags when searching your setups. Tags can be removed or reordered via a right-click menu.
+
+![Tags in Standard View](readme_images_and_gifs/overview_screen_tags.png)
+
+An icon representation of the tags will appear in compact view.
+
+![Tags in Compact View](readme_images_and_gifs/compact_view_tags.png)
 
 ## Bank Filtering and Layouts
 
